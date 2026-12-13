@@ -10,8 +10,11 @@
 :root{--N:#171B33;--O:#FF5100;--BG:#EDEEF4;--GR:#E3E5EE;--ZEN:#C4C7D9;--BGY:#8B90A8;--ease:cubic-bezier(.2,.7,.2,1);--move:cubic-bezier(.65,0,.35,1)}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;background:#0d0f1d;overflow:hidden;font-family:'DM Sans',sans-serif;color:var(--N);-webkit-font-smoothing:antialiased}
-#viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
-#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;background:var(--BG);overflow:hidden}
+#viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden;background:var(--BG)}
+/* sin bandas: el fondo de la pantalla toma el color de la diapo y el escenario no recorta,
+   así los círculos y los costados de los sliders siguen hasta el borde de la pantalla */
+#viewport:has(#stage.navy){background:var(--N)}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;background:var(--BG);overflow:visible}
 #stage.navy{background:var(--N)}
 /* círculos de fondo: hilo conductor, siempre atrás */
 .circ{position:absolute;border-radius:50%;transition:left 1.2s var(--move),top 1.2s var(--move),width 1.2s var(--move),height 1.2s var(--move),opacity .6s}
